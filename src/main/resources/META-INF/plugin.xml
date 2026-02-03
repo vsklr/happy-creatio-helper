@@ -1,15 +1,24 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>com.github.vsklr.ideacreatiohelper</id>
-    <name>idea-creatio-helper</name>
+    <id>com.github.vsklr.happycreatiohelper</id>
+    <name>Happy Creatio Helper</name>
     <vendor>vsklr</vendor>
+
+    <description><![CDATA[
+    A productivity plugin for Creatio platform developers.
+
+    Automatically updates the <code>ModifiedOnUtc</code> timestamp in <code>descriptor.json</code> files when you save any file in the same directory. This keeps your package descriptors in sync with your latest changes without manual intervention.
+    ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.vsklr.ideacreatiohelper.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.vsklr.ideacreatiohelper.startup.MyProjectActivity" />
     </extensions>
+
+    <applicationListeners>
+        <listener class="com.github.vsklr.happycreatiohelper.DescriptorUpdateOnSaveListener"
+                  topic="com.intellij.openapi.vfs.newvfs.BulkFileListener"/>
+    </applicationListeners>
 </idea-plugin>
